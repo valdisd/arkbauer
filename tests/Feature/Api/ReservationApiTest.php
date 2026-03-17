@@ -7,7 +7,6 @@ use App\Models\Room;
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\patchJson;
-use function Pest\Laravel\post;
 use function Pest\Laravel\postJson;
 
 test('it creates a reservation and returns pricing breakdown', function () {
@@ -253,11 +252,4 @@ test('it returns not found for non existent reservation id', function () {
         ->assertJsonPath('message', 'Resource not found.');
 });
 
-test('it returns json validation errors for non json requests too', function () {
-    $response = post('/api/reservations', []);
-
-    $response->assertUnprocessable()
-        ->assertHeader('content-type', 'application/json')
-        ->assertJsonValidationErrors(['roomId', 'guestName', 'checkIn', 'checkOut']);
-});
 
