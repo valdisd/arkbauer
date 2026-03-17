@@ -41,9 +41,7 @@ class ReservationService
      */
     public function show(Reservation $reservation): array
     {
-        $reservation->load('room');
-
-        return $this->transformReservation($reservation);
+        return $this->loadAndTransform($reservation);
     }
 
     /**
@@ -80,10 +78,8 @@ class ReservationService
         $pricing = $this->calculatePricing($room, $checkIn, $checkOut);
 
         if ($existing instanceof Reservation) {
-            $existing->load('room');
-
             return [
-                'data' => $this->transformReservation($existing),
+                'data' => $this->loadAndTransform($existing),
                 'pricing' => $pricing,
                 'created' => false,
             ];
@@ -111,10 +107,8 @@ class ReservationService
             'total_cost' => $pricing['totalCost'],
         ]);
 
-        $reservation->load('room');
-
         return [
-            'data' => $this->transformReservation($reservation),
+            'data' => $this->loadAndTransform($reservation),
             'pricing' => $pricing,
             'created' => true,
         ];
@@ -152,6 +146,14 @@ class ReservationService
             $reservation->save();
         }
 
+        return $this->loadAndTransform($reservation);
+    }
+
+    /**
+     * @return array<string, int|float|string|array<string, int|float|string|bool>|null>
+     */
+    private function loadAndTransform(Reservation $reservation): array
+    {
         $reservation->load('room');
 
         return $this->transformReservation($reservation);
