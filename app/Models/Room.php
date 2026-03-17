@@ -9,6 +9,28 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ * @property string $number
+ * @property string $type
+ * @property numeric $price_per_night
+ * @property bool $is_available
+ * @property \Carbon\CarbonImmutable|null $created_at
+ * @property \Carbon\CarbonImmutable|null $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Reservation> $reservations
+ * @property-read int|null $reservations_count
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room whereIsAvailable($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room whereNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room wherePricePerNight($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room whereType($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Room whereUpdatedAt($value)
+ * @mixin \Eloquent
+ */
 class Room extends Model
 {
     use HasFactory;
