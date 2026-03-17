@@ -86,6 +86,10 @@ A Git repository containing:
 
 ## Decisions & Tradeoffs
 
+Wether consider the same date for checkout as available to check in.
+Wether to make the actions idempotent or throw errors.
+Errors, do not show any code, not even model names.
+
 > Fill this section in before submitting.
 
 Suggested prompts — answer what is relevant, skip what is not:
