@@ -12,6 +12,10 @@ Build a small REST API or CLI that simulates a simplified hotel booking flow.
 ## Running the Project
 
 ```bash
+composer install
+```
+
+```bash
 composer run dev
 ```
 
